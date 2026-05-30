@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basebeer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Teko:wght@300;400;600&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0d2044;
+  --navy-mid: #1a3a6b;
+  --red: #c8102e;
+  --cream: #faf7f0;
+  --tan: #e8e0cc;
+  --dirt: #8b6914;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--navy);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  overflow: hidden;
+}
+
+.field svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pinstripes {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 28px,
+    rgba(255,255,255,0.035) 28px,
+    rgba(255,255,255,0.035) 30px
+  );
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-family: 'Teko', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(96px, 20vw, 200px);
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.4s;
+}
+
+.hero-title span {
+  color: var(--red);
+}
+
+.hero-tagline {
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(250,247,240,0.65);
+  margin-top: 1.25rem;
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards 0.65s;
+}
+
+.hero-divider {
+  width: 60px;
+  height: 3px;
+  background: var(--red);
+  margin: 1.5rem auto;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.8s;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 440px;
+  margin: 2.5rem auto 0;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.95s;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-mid {
+  border-left: 1px solid rgba(255,255,255,0.12);
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'Teko', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  color: rgba(250,247,240,0.5);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.scroll-cta {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  cursor: pointer;
+  text-decoration: none;
+  /* own keyframes: fadeUp would overwrite translateX(-50%) and push the block off-center */
+  animation: fadeUpCentered 0.6s ease forwards 1.2s;
+}
+
+.scroll-cta span {
+  font-family: 'Teko', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: rgba(250,247,240,0.45);
+  text-transform: uppercase;
+  text-align: center;
+  width: 100%;
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid rgba(250,247,240,0.35);
+  border-bottom: 2px solid rgba(250,247,240,0.35);
+  transform: rotate(45deg);
+}
+
+/* ── RULES SECTION ── */
+.rules-section {
+  background: var(--cream);
+  color: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+}
+
+.rules-top-bar {
+  height: 10px;
+  background: var(--red);
+}
+
+.rules-stripe {
+  height: 14px;
+  background: var(--navy-mid);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(255,255,255,0.1) 18px,
+    rgba(255,255,255,0.1) 20px
+  );
+}
+
+.rules-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem 4rem;
+}
+
+.rules-masthead {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #c8d4e8;
+  position: relative;
+}
+
+.rules-masthead::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--red);
+  margin: 0.8rem auto 0;
+}
+
+.rules-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 10vw, 80px);
+  letter-spacing: 0.08em;
+  color: var(--navy-mid);
+  line-height: 1;
+}
+
+.rules-edition {
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: #888;
+  margin-top: 6px;
+}
+
+.rules-tagline {
+  font-style: italic;
+  font-size: 13.5px;
+  color: #555;
+  margin-top: 12px;
+  padding: 8px 1.5rem;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  display: inline-block;
+}
+
+.rules-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+}
+
+.rule-section { margin-bottom: 1.5rem; }
+
+.rule-section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: var(--navy-mid);
+  margin-bottom: 0.5rem;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--navy-mid);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rule-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+ol {
+  padding-left: 1.15rem;
+  list-style: decimal;
+}
+
+ol li {
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #2a2a2a;
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+
+.note {
+  font-style: italic;
+  font-size: 12.5px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.stitch {
+  border: none;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--navy-mid),
+    var(--navy-mid) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  opacity: 0.25;
+  margin: 1.4rem 0;
+}
+
+.win-box {
+  background: #eef2f8;
+  border: 1px solid #b8c8e0;
+  border-left: 4px solid var(--navy-mid);
+  padding: 0.9rem 1rem;
+}
+
+.win-box .rule-section-title {
+  color: var(--navy-mid);
+  border-bottom-color: var(--navy-mid);
+}
+
+.rules-bottom-stripe {
+  height: 14px;
+  background: var(--navy-mid);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(255,255,255,0.1) 18px,
+    rgba(255,255,255,0.1) 20px
+  );
+}
+
+.rules-bottom-bar {
+  height: 8px;
+  background: var(--red);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  text-align: center;
+  padding: 1.5rem;
+  font-family: 'Teko', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: rgba(250,247,240,0.25);
+  text-transform: uppercase;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUpCentered {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.scroll-arrow-wrap {
+  animation: bounce 1.6s ease infinite 1.8s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .rules-cols { grid-template-columns: 1fr; }
+  .rules-inner { padding: 2.5rem 1.5rem 3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="pinstripes"></div>
+
+  <div class="field">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- outfield arc -->
+      <path d="M400 580 L50 580 Q50 200 400 100 Q750 200 750 580 Z" fill="none" stroke="white" stroke-width="2"/>
+      <!-- baselines -->
+      <line x1="400" y1="500" x2="150" y2="220" stroke="white" stroke-width="1.5"/>
+      <line x1="400" y1="500" x2="650" y2="220" stroke="white" stroke-width="1.5"/>
+      <!-- bases -->
+      <rect x="390" y="288" width="20" height="20" fill="white" transform="rotate(45 400 298)"/>
+      <rect x="248" y="388" width="20" height="20" fill="white" transform="rotate(45 258 398)"/>
+      <rect x="532" y="388" width="20" height="20" fill="white" transform="rotate(45 542 398)"/>
+      <!-- home plate -->
+      <polygon points="400,520 383,505 383,490 417,490 417,505" fill="white"/>
+      <!-- pitcher mound circle -->
+      <circle cx="400" cy="390" r="18" fill="none" stroke="white" stroke-width="1.5"/>
+      <!-- foul lines extended -->
+      <line x1="150" y1="220" x2="40" y2="60" stroke="white" stroke-width="1" stroke-dasharray="6 4" opacity="0.5"/>
+      <line x1="650" y1="220" x2="760" y2="60" stroke="white" stroke-width="1" stroke-dasharray="6 4" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Official Rules &mdash; 1st Edition</div>
+    <div class="hero-title">BASE<span>BEER</span></div>
+    <div class="hero-divider"></div>
+    <div class="hero-tagline">Hit bombs. Drink beer. That&rsquo;s really all there is to it.</div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">30</div>
+        <div class="stat-label">Rack</div>
+      </div>
+      <div class="stat stat-mid">
+        <div class="stat-num">4+3</div>
+        <div class="stat-label">Balls &amp; Strikes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Out per inning</div>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cta" href="#rules">
+    <span>Read the rules</span>
+    <div class="scroll-arrow-wrap">
+      <div class="scroll-arrow"></div>
+    </div>
+  </a>
+</section>
+
+<!-- RULES -->
+<section class="rules-section" id="rules">
+  <div class="rules-top-bar"></div>
+  <div class="rules-stripe"></div>
+
+  <div class="rules-inner">
+    <div class="rules-masthead reveal">
+      <div class="rules-title">BASEBEER</div>
+      <div class="rules-edition">Rules of the Game &mdash; 1st Edition</div>
+      <div class="rules-tagline">Hit bombs. Drink beer. That&rsquo;s really all there is to it.</div>
+    </div>
+
+    <div class="rules-cols">
+      <div>
+        <div class="rule-section reveal">
+          <div class="rule-section-title">Materials Needed</div>
+          <ol>
+            <li>30-rack (or an appropriate amount of beer)</li>
+            <li>Wiffle ball and bat</li>
+          </ol>
+        </div>
+
+        <div class="rule-section reveal">
+          <div class="rule-section-title">Starting the Game</div>
+          <ol>
+            <li>Elect two captains who alternate picking players for their teams</li>
+            <li>If there is an odd number of players, elect one person to serve as permanent pitcher</li>
+            <li>Each player takes one unopened beer to start</li>
+          </ol>
+        </div>
+
+        <div class="rule-section reveal">
+          <div class="rule-section-title">Innings</div>
+          <ol>
+            <li>Determine which team starts on offense and which on defense</li>
+            <li>Hitting follows baseball rules: 4 balls and 3 strikes</li>
+            <li>One offensive player serves as catcher while not hitting; balls and strikes are self-called by the pitcher and catcher &mdash; gentleman&rsquo;s rules apply</li>
+            <li>Each team&rsquo;s half-inning ends after 1 out <em>or</em> 2 full rotations through the lineup, whichever comes first</li>
+          </ol>
+        </div>
+      </div>
+
+      <div>
+        <div class="rule-section reveal">
+          <div class="rule-section-title">Drinking</div>
+          <div class="note">The whole point of the game</div>
+          <ol>
+            <li>When the hitter puts a fair ball in play, they may drink freely until the ball is returned to the pitcher on the mound</li>
+            <li>A permanent pitcher may only play defense on the pitcher&rsquo;s mound and cannot roam beyond it</li>
+            <li>If the hitter starts drinking on what turns out to be a caught fly ball, they must take a fresh unopened beer as a penalty</li>
+          </ol>
+        </div>
+
+        <hr class="stitch">
+
+        <div class="rule-section win-box reveal">
+          <div class="rule-section-title">Winning</div>
+          <ol>
+            <li>A team wins when every player has completely finished their beer and can move the empty can in a circle upside down over their head without a single drop falling</li>
+            <li>If any drop falls, that player must take an unopened beer &mdash; they cannot open it until they hit a ball into play &mdash; and the game continues</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rules-bottom-stripe"></div>
+  <div class="rules-bottom-bar"></div>
+</section>
+
+<footer>Basebeer &mdash; Play responsibly &mdash; 1st Edition</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
